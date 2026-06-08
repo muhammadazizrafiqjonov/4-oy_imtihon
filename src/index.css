@@ -1,6 +1,35 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-body {
-    background-color: #111315;
-    color: #FFFFFF;
+/* Design tokens pulled from News.svg — exposed as Tailwind utilities
+   (e.g. bg-surface, text-blue, border-line) */
+@theme {
+  --color-bg: #111315;
+  --color-surface: #1a1d1f;
+  --color-surface-2: #15181a;
+  --color-line: #1f272a;
+  --color-line-2: #232627;
+  --color-blue: #1c92e0;
+  --color-blue-dark: #0b4789;
+  --color-ink: #f7f9fa;
+  --color-muted: #9da1a3;
+  --color-dim: #767779;
+  --color-dimmer: #545a5d;
+  --color-gold: #ffdf00;
+
+  --font-sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-bg text-muted font-sans antialiased min-h-screen;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ink font-bold;
+  }
 }
